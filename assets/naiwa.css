@@ -1,44 +1,59 @@
 .page {
-    --naiwa-size: clamp(104px, 10.5vw, 136px);
+    --mascot-size: 136px;
 }
 
-/* 贴着视口左下角站立，滚到页尾时停在页脚上方。 */
-.naiwa {
+/* 两个角色共用左栏，滚到页尾时停在页脚上方。 */
+.mascots {
     grid-area: 1 / 1;
     align-self: end;
     position: sticky;
     bottom: 1rem;
     margin-left: min(0px, 480px - 50vw);
-    width: var(--naiwa-size);
-    display: block;
-    overflow: visible;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    width: max-content;
     pointer-events: none;
     user-select: none;
 }
 
-/* 侧栏和奶蛙上下排列时，给两者留出间距，滚到底也不重叠。 */
-@media (min-width: 681px) and (max-width: 1260px) {
+.naiwa, .dancer { width: var(--mascot-size); }
+.naiwa { overflow: visible; }
+.dancer {
+    border: 0;
+    background: transparent;
+    pointer-events: auto;
+    cursor: pointer;
+    border-radius: 8px;
+}
+.dancer:focus-visible { outline: 2px solid var(--blue); }
+.dancer canvas { display: block; width: 100%; height: auto; }
+
+/* 让出联系方式和正文所需的空间。 */
+@media (min-width: 681px) and (max-width: 1540px) {
     .page {
-        --naiwa-size: clamp(72px, (100vh - 580px) * .68, 124px);
+        --mascot-size: clamp(72px, (100vh - 580px) * .68, clamp(104px, 25vw - 136px, 132px));
     }
 
     .page .sidebar {
-        margin-bottom: calc(var(--naiwa-size) * 1340 / 960);
+        margin-bottom: calc(var(--mascot-size) * 1340 / 960);
         top: min(64px, 100vh - 575px);
     }
 
-    .naiwa {
+    .mascots {
         margin-top: 455px;
         margin-bottom: -1rem;
     }
 }
 
-/* 单栏时放在个人资料左下角，随资料一起滚走。 */
+/* 单栏时分列个人资料两侧。 */
 @media (max-width: 680px) {
-    .naiwa {
+    .mascots {
+        --mascot-size: clamp(44px, 50vw - 112px, 82px);
         position: static;
         margin-left: -8px;
-        width: clamp(44px, 50vw - 112px, 82px);
+        width: calc(100% + 16px);
+        justify-content: space-between;
     }
 }
 
