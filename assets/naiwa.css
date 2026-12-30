@@ -1,0 +1,69 @@
+.page {
+    --naiwa-size: clamp(104px, 10.5vw, 136px);
+}
+
+/* 贴着视口左下角站立，滚到页尾时停在页脚上方。 */
+.naiwa {
+    grid-area: 1 / 1;
+    align-self: end;
+    position: sticky;
+    bottom: 1rem;
+    margin-left: min(0px, 480px - 50vw);
+    width: var(--naiwa-size);
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* 侧栏和奶蛙上下排列时，给两者留出间距，滚到底也不重叠。 */
+@media (min-width: 681px) and (max-width: 1260px) {
+    .page {
+        --naiwa-size: clamp(72px, (100vh - 580px) * .68, 124px);
+    }
+
+    .page .sidebar {
+        margin-bottom: calc(var(--naiwa-size) * 1340 / 960);
+        top: min(64px, 100vh - 575px);
+    }
+
+    .naiwa {
+        margin-top: 455px;
+        margin-bottom: -1rem;
+    }
+}
+
+/* 单栏时放在个人资料左下角，随资料一起滚走。 */
+@media (max-width: 680px) {
+    .naiwa {
+        position: static;
+        margin-left: -8px;
+        width: clamp(44px, 50vw - 112px, 82px);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .naiwa-gaze { transition: transform 80ms ease-out; }
+    .naiwa-blink { animation: naiwa-blink 7.6s ease-in-out infinite; }
+    .naiwa-body { animation: naiwa-laugh 7.6s infinite; }
+    .naiwa-ground { animation: naiwa-shadow 7.6s infinite; }
+}
+
+/* 闭眼时收起眼球，露出原画的笑眼。 */
+@keyframes naiwa-blink {
+    0%, 28%, 31%, 69%, 81%, 100% { transform: scaleY(1); }
+    29.4%, 29.8%, 70.5%, 79.5% { transform: scaleY(0); }
+}
+
+/* 起跳减速、落地加速，第二次弹起幅度更小。 */
+@keyframes naiwa-laugh {
+    0%, 70%, 75%, 79%, 100% { transform: translateY(0); animation-timing-function: ease-out; }
+    72.5% { transform: translateY(-68px); animation-timing-function: ease-in; }
+    77% { transform: translateY(-36px); animation-timing-function: ease-in; }
+}
+
+@keyframes naiwa-shadow {
+    0%, 70%, 75%, 79%, 100% { opacity: 1; }
+    72.5% { opacity: .4; }
+    77% { opacity: .65; }
+}
