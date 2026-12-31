@@ -71,6 +71,7 @@
     <link rel="stylesheet" href="assets/naiwa.css">
     <script src="assets/naiwa.js" defer></script>
     <script src="assets/dancer.js" defer></script>
+    <script src="assets/likes.js?v=1" defer></script>
     <style>
         :root {
             --primary: #325ab4;
@@ -293,6 +294,57 @@
         }
 
         .about-text strong { color: var(--primary); font-weight: 600; }
+
+        .like-button:not([hidden]) {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin: -3px 0 -3px auto;
+            min-height: 32px;
+            padding: 0.25rem 0.8rem;
+            border: 1px solid #bdd5ff;
+            border-radius: 99px;
+            background: var(--bg-card);
+            color: var(--link);
+            font: 600 0.8rem/1.5 'Inter', 'Noto Serif SC', sans-serif;
+            white-space: nowrap;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        /* 扩大触控范围，保持标题行紧凑。 */
+        .like-button::after { content: ''; position: absolute; inset: -7px 0; }
+        .like-button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+        .like-button:hover:not([aria-disabled="true"]) {
+            border-color: var(--blue);
+            background: var(--bg-blue);
+        }
+
+        .like-count {
+            border-left: 1px solid #c3d8f8;
+            padding-left: 0.55rem;
+            margin-left: 0.15rem;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+
+        .like-button[aria-disabled="true"] { cursor: default; }
+        .like-button[aria-busy="true"] { cursor: progress; }
+        .like-button.is-liked { background: var(--bg-blue); color: var(--primary); }
+        .like-button.is-liked svg { color: #e3446b; fill: currentColor; }
+        @media (prefers-reduced-motion: no-preference) {
+            .like-button { transition: background 160ms, border-color 160ms; }
+            .like-button svg { transition: transform 160ms; }
+            .like-button:hover:not([aria-disabled="true"]) svg { transform: scale(1.12); }
+            .like-button.celebrate svg { animation: heart-pop 440ms ease-out; }
+        }
+        @keyframes heart-pop {
+            0% { transform: scale(0.8); }
+            40% { transform: scale(1.45) rotate(-8deg); }
+            75% { transform: scale(0.94); }
+            100% { transform: scale(1); }
+        }
 
         /* Education */
         .edu-list {
@@ -867,7 +919,16 @@
     <main class="main">
 
         <div class="section" id="about">
-            <div class="sec-title">关于我</div>
+            <div class="sec-title">
+                关于我
+                <button type="button" id="site-like" class="like-button" aria-live="polite" aria-atomic="true" hidden>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21 3.7 12.8a5.8 5.8 0 0 1 8.3-8.1 5.8 5.8 0 0 1 8.3 8.1Z"/>
+                    </svg>
+                    <span class="like-label">点赞</span>
+                    <span class="like-count">—</span>
+                </button>
+            </div>
             <p class="about-text">
                 你好！我是<strong>苏珉乐</strong>，南京大学智能科学与技术学院硕士研究生，
                 隶属于<strong>LAMDA 实验室</strong>（Learning And Mining from DatA，周志华教授团队）。
